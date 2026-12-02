@@ -20,20 +20,19 @@ PRESAS = {
     'quintanilla': {
         'nombre': 'Quintanilla Escalada', 'central': 'Quintanilla Escalada',
         'objetivo': 'Q_QUINTANILLA', 'aforos': {'A026': 'Ebro · Arroyo'},
-        'excluidos': ['A279', 'A093', 'A092', 'A161', 'A283', 'A254'],
+        'excluidos': ['A178', 'A203', 'A202', 'A333', 'A279', 'A093', 'A092', 'A161', 'A283', 'A254', 'A332', 'A331', 'A166'],
         'descripcion': 'A026 integra las aportaciones anteriores a Arroyo; sin sumar aforadores del mismo eje.'},
     'cereceda': {
         'nombre': 'Cereceda', 'central': 'Trespaderne',
-        'objetivo': 'Q_CERECEDA', 'aforos': {'A026': 'Ebro · Arroyo', 'A279': 'Rudrón · Valdelateja'},
-        'excluidos': ['A093', 'A092', 'A161', 'A283', 'A254'],
-        'descripcion': 'Ebro y Rudrón como ramas distintas; el Oca y Nela confluyen aguas abajo de la presa.'},
+        'objetivo': 'Q_CERECEDA', 'aforos': {'A333': 'Ebro · Riosequillo'},
+        'excluidos': ['A026', 'A279', 'A178', 'A203', 'A202', 'A093', 'A092', 'A161', 'A283', 'A254', 'A332', 'A331', 'A166'],
+        'descripcion': 'Riosequillo ya integra Ebro y Rudrón. Arroyo y Valdelateja sirven para anticipación, no son sumandos adicionales.'},
     'cillaperlata': {
         'nombre': 'Cillaperlata', 'central': 'Quintana Martín Galíndez',
         'objetivo': 'Q_CILLAPERLATA',
-        'aforos': {'A026': 'Ebro · Arroyo', 'A279': 'Rudrón · Valdelateja',
-                   'A093': 'Oca · Oña', 'A092': 'Nela · Trespaderne'},
-        'excluidos': ['A166', 'A161', 'A283', 'A254'],
-        'descripcion': 'Jerea excluido: confluye después de la presa según indicación local. Nela A092 ya incluye Trueba y Nela A283. A161 es referencia aguas abajo, no otro sumando.'}
+        'aforos': {'A333': 'Ebro · Riosequillo', 'A093': 'Oca · Oña', 'A092': 'Nela · Trespaderne'},
+        'excluidos': ['A166', 'A161', 'A026', 'A279', 'A178', 'A203', 'A202', 'A332', 'A283', 'A254', 'A331'],
+        'descripcion': 'Jerea excluido: confluye después de la presa según indicación local. Nela A092 incluye Trueba, Santelices y Villarcayo. Ebro A333 incluye Arroyo y Rudrón. A161 es referencia aguas abajo, no otro sumando.'}
 }
 
 
@@ -195,6 +194,8 @@ def estimate_all(args):
             if model.get('estado')!='experimental_no_validado':
                 rows.append(row);continue
             codes=list(cfg['aforos'])
+            if set(model.get('retardo_intervalos',{})) != set(codes) or set(model.get('coeficientes',{})) != set(codes):
+                row['estado']='modelo_incompatible_reentrenar';rows.append(row);continue
             if any(s not in frame for s in codes):
                 row['estado']='faltan_aforos';rows.append(row);continue
             terms={};missing=[]
