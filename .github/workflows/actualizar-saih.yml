@@ -23,9 +23,6 @@ jobs:
   publicar:
     runs-on: ubuntu-latest
     timeout-minutes: 10
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
       - name: Validar JSON publicado por Raspberry
@@ -41,6 +38,30 @@ jobs:
       - uses: actions/upload-pages-artifact@v4
         with:
           path: './site'
+  desplegar:
+    needs: publicar
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Comprobar disponibilidad del artefacto
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          for intento in 1 2 3 4 5 6; do
+            if count=$(gh api "repos/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}/artifacts?name=github-pages" --jq '[.artifacts[] | select(.name == "github-pages" and .expired == false)] | length'); then
+              if [ "$count" = 1 ]; then
+                echo 'Artefacto disponible para publicar.'
+                exit 0
+              fi
+            fi
+            if [ "$intento" != 6 ]; then sleep 5; fi
+          done
+          echo '::error::No hay exactamente un artefacto github-pages disponible para esta ejecución.'
+          exit 1
       - name: Publicar aplicación en GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
