@@ -3,6 +3,13 @@ on:
   schedule:
     - cron: '*/5 * * * *'
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'update_saih.py'
+      - 'index.html'
+      - 'sw.js'
+      - '.github/workflows/actualizar-saih.yml'
 permissions:
   contents: write
   pages: write
@@ -22,6 +29,8 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      - name: Comprobar captador y deduplicación
+        run: python update_saih.py --self-test
       - name: Recoger lecturas SAIH Ebro
         run: python update_saih.py
       - name: Guardar series observadas
