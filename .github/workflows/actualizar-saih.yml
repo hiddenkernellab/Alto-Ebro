@@ -1,18 +1,18 @@
-name: Actualizar SAIH y publicar panel
+name: Publicar Alto Ebro (datos Raspberry)
 on:
-  schedule:
-    - cron: '*/5 * * * *'
   workflow_dispatch:
   push:
     branches: [main]
     paths:
-      - 'update_saih.py'
-      - 'calibrar.py'
+      - 'data/**'
       - 'index.html'
+      - 'visor_10min.html'
+      - 'manifest.webmanifest'
       - 'sw.js'
+      - 'icons/**'
       - '.github/workflows/actualizar-saih.yml'
 permissions:
-  contents: write
+  contents: read
   pages: write
   id-token: write
 concurrency:
@@ -21,32 +21,15 @@ concurrency:
 jobs:
   publicar:
     runs-on: ubuntu-latest
-    timeout-minutes: 12
+    timeout-minutes: 10
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with:
-          python-version: '3.12'
-      - name: Comprobar captador y deduplicación
+      - name: Validar JSON publicado por Raspberry
         run: |
-          python update_saih.py --self-test
-          python calibrar.py --self-test
-      - name: Recoger lecturas SAIH Ebro
-        env:
-          SAIH_API_KEY: ${{ secrets.SAIH_API_KEY }}
-        run: python update_saih.py
-      - name: Guardar series observadas
-        run: |
-          git config user.name 'github-actions[bot]'
-          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add data/saih.json
-          if ! git diff --staged --quiet; then
-            git commit -m 'Actualizar mediciones públicas SAIH Ebro'
-            git push
-          fi
+          python3 -c "import json; d=json.load(open('data/saih.json')); assert d['version']==3 and isinstance(d['readings'],dict) and isinstance(d['history'],dict)"
       - name: Preparar web pública
         run: |
           mkdir -p site
