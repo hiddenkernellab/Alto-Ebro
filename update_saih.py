@@ -53,9 +53,10 @@ def parse_station(html, station, now):
     parser.feed(html)
     # The current-values table has a signal, value, observation date and chart.
     # Statistical tables have additional columns: do not use their extrema.
-    # Require the station code in the page itself.
-    if not re.search(r'\b' + re.escape(station) + r'\b', html):
-        raise ValueError('Código de estación no encontrado')
+    # Require the exact configured flow signal. The dynamic fragment contains
+    # the code as a prefix (for example A026L66QRIO1), not as a separate word.
+    if SIGNALS.get(station) not in html:
+        raise ValueError('Señal de caudal de la estación no encontrada')
     candidates = []
     for row in parser.rows:
         if len(row) != 4 or not row[0].lower().startswith('caudal '):
@@ -87,15 +88,24 @@ def parse_station(html, station, now):
     return candidates[0]
 
 def fetch_station(station, now):
-    url = f'{HOST}/tiempo-real/estacion-aforos-{station}'
+    page_url = f'{HOST}/tiempo-real/estacion-aforos-{station}'
+    url = f'{HOST}/api/ficha/procesarTablaValoresActuales?estacion={station}'
     try:
-        req = Request(url, headers={'User-Agent':'Alto-Ebro/0.5 (consulta informativa de aforos públicos)', 'Accept':'text/html', 'Accept-Language':'es-ES,es;q=0.9'})
+        req = Request(url, headers={
+            'User-Agent':'Alto-Ebro/0.6 (consulta informativa de aforos públicos)',
+            'Accept':'application/json',
+            'Accept-Language':'es-ES,es;q=0.9',
+            'Referer':page_url,
+        })
         with urlopen(req, timeout=18) as res:
-            html = res.read(2_000_000).decode('utf-8', errors='replace')
+            data = json.loads(res.read(2_000_000))
+        if not isinstance(data, dict) or not isinstance(data.get('VALORES_ACTUALES'), str):
+            raise ValueError('Respuesta de valores actuales no reconocida')
+        html = data['VALORES_ACTUALES']
         stamp, q = parse_station(html, station, now)
         return {'status':'observado','flow':q,'date':stamp.isoformat(),
                 'stale':now-stamp > timedelta(hours=2),
-                'observation_time_verified':True,'source_url':url}, None
+                'observation_time_verified':True,'source_url':page_url}, None
     except Exception as exc:
         return None, f'{type(exc).__name__}: {str(exc)[:180]}'
 
@@ -219,7 +229,7 @@ def main():
 
 def self_test():
     now = datetime(2026,12,2,13,tzinfo=timezone.utc)
-    html = '<h1>A026</h1><table><tr><td>Caudal Ebro en Arroyo</td><td>7,86m³/s</td><td>02/12/2026 13:15</td><td>-</td></tr><tr><td>Caudal Ebro en Arroyo</td><td>-</td><td>1,75</td><td>8,22</td><td>15,49</td></tr></table>'
+    html = '<h1>A026</h1><table><tr><td><a href="A026L66QRIO1">Caudal Ebro en Arroyo</a></td><td>7,86m³/s</td><td>02/12/2026 13:15</td><td>-</td></tr><tr><td>Caudal Ebro en Arroyo</td><td>-</td><td>1,75</td><td>8,22</td><td>15,49</td></tr></table>'
     d,q = parse_station(html,'A026',now)
     assert q == 7.86 and d.hour == 12 and d.minute == 15
     for bad in (html.replace('A026','A279'), html.replace('m³/s','m'), html.replace('02/12/2026','03/12/2026'),html.replace('02/12/2026 13:15','25/10/2026 02:15')):
