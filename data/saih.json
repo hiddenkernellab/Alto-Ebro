@@ -1,6 +1,6 @@
 {
   "version": 3,
-  "retrieved_at": "2026-12-02T17:25:30.173932+00:00",
+  "retrieved_at": "2026-12-02T17:35:30.626440+00:00",
   "source": "SAIH Ebro: Open Data y fichas individuales de aforos públicos",
   "readings": {
     "A026": {
@@ -50,6 +50,62 @@
       "stale": false,
       "observation_time_verified": true,
       "source_url": "https://www.saihebro.com/tiempo-real/estacion-aforos-A161"
+    },
+    "A333": {
+      "status": "observado",
+      "flow": 0.98,
+      "date": "2026-12-02T17:00:00+00:00",
+      "stale": false,
+      "observation_time_verified": true,
+      "source_url": "https://www.saihebro.com/tiempo-real/estacion-aforos-A333"
+    },
+    "A332": {
+      "status": "observado",
+      "flow": 0.01,
+      "date": "2026-12-02T17:00:00+00:00",
+      "stale": false,
+      "observation_time_verified": true,
+      "source_url": "https://www.saihebro.com/tiempo-real/estacion-aforos-A332"
+    },
+    "A254": {
+      "status": "observado",
+      "flow": 0.99,
+      "date": "2026-12-02T17:15:00+00:00",
+      "stale": false,
+      "observation_time_verified": true,
+      "source_url": "https://www.saihebro.com/tiempo-real/estacion-aforos-A254"
+    },
+    "A178": {
+      "status": "observado",
+      "flow": 0.81,
+      "date": "2026-12-02T17:15:00+00:00",
+      "stale": false,
+      "observation_time_verified": true,
+      "source_url": "https://www.saihebro.com/tiempo-real/estacion-aforos-A178"
+    },
+    "A203": {
+      "status": "observado",
+      "flow": 0.226,
+      "date": "2026-12-02T17:15:00+00:00",
+      "stale": false,
+      "observation_time_verified": true,
+      "source_url": "https://www.saihebro.com/tiempo-real/estacion-aforos-A203"
+    },
+    "A202": {
+      "status": "observado",
+      "flow": 0.122,
+      "date": "2026-12-02T17:15:00+00:00",
+      "stale": false,
+      "observation_time_verified": true,
+      "source_url": "https://www.saihebro.com/tiempo-real/estacion-aforos-A202"
+    },
+    "A166": {
+      "status": "observado",
+      "flow": 0.71,
+      "date": "2026-12-02T17:15:00+00:00",
+      "stale": false,
+      "observation_time_verified": true,
+      "source_url": "https://www.saihebro.com/tiempo-real/estacion-aforos-A166"
     }
   },
   "history": {
@@ -394,10 +450,59 @@
         "flow": 5.1,
         "source_type": "station_observation"
       }
+    ],
+    "A333": [
+      {
+        "date": "2026-12-02T17:00:00+00:00",
+        "flow": 0.98,
+        "source_type": "station_observation"
+      }
+    ],
+    "A332": [
+      {
+        "date": "2026-12-02T17:00:00+00:00",
+        "flow": 0.01,
+        "source_type": "station_observation"
+      }
+    ],
+    "A254": [
+      {
+        "date": "2026-12-02T17:15:00+00:00",
+        "flow": 0.99,
+        "source_type": "station_observation"
+      }
+    ],
+    "A178": [
+      {
+        "date": "2026-12-02T17:15:00+00:00",
+        "flow": 0.81,
+        "source_type": "station_observation"
+      }
+    ],
+    "A203": [
+      {
+        "date": "2026-12-02T17:15:00+00:00",
+        "flow": 0.226,
+        "source_type": "station_observation"
+      }
+    ],
+    "A202": [
+      {
+        "date": "2026-12-02T17:15:00+00:00",
+        "flow": 0.122,
+        "source_type": "station_observation"
+      }
+    ],
+    "A166": [
+      {
+        "date": "2026-12-02T17:15:00+00:00",
+        "flow": 0.71,
+        "source_type": "station_observation"
+      }
     ]
   },
   "errors": {},
-  "fresh_count": 6,
-  "published_count": 6,
+  "fresh_count": 13,
+  "published_count": 13,
   "note": "Fechas originales publicadas, interpretadas como Europe/Madrid. Datos provisionales. No uso operativo."
 }
