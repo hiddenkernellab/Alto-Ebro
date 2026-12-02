@@ -10,7 +10,15 @@
 - Ver dos gráficas independientes (caudal y cota), sin mostrar números inventados si faltan datos.
 - Calcular cota futura por balance de volumen **solo cuando existan** un caudal de entrada validado, el escenario de salidas, la cota inicial y una curva cota-volumen aprobada para esa presa.
 
-No aporta lecturas actuales por Internet: el repositorio GitHub sigue sin lograr datos SAIH. **No hay modelos entrenados ni curvas reales de las presas en este paquete**; por tanto, al abrir el visor todavía no aparecerán previsiones reales. El motor está programado, no calibrado ni operativo.
+La Raspberry Pi recoge observaciones reales de seis aforadores SAIH y las publica en GitHub Pages. **No hay modelos de presas entrenados ni curvas reales verificadas en este repositorio**; las previsiones de caudal entrante y cota todavía no están calibradas. El panel principal muestra observaciones de aforadores, nunca las presenta como caudales de presa.
+
+## Histórico real de aforadores
+
+El panel principal de la [aplicación](https://hiddenkernellab.github.io/Alto-Ebro/) muestra las muestras y el periodo disponible por estación. El botón Descargar CSV exporta las observaciones publicadas sin interpolación.
+
+Para uso local: `python3 exportar_historicos.py --output-dir ~/historico-ebro`. Genera CSV y un informe de cobertura. Para añadir exportaciones históricas oficiales, normalizar sus señales y unidades, con fechas ISO-8601 con zona horaria, y pasar `--csv-saih archivo.csv` (repetible). Se rechazan discrepancias entre observaciones de la misma estación y fecha.
+
+Fuente histórica oficial: https://www.saihebro.com/datos/graficas (hasta 365 días con frecuencia de 15 minutos). Seleccionar las seis señales de caudal de `update_saih.py` en dos grupos de como máximo cinco estaciones. No confundir niveles de aforadores con cotas de embalse. Comprobar condiciones de reutilización antes de publicar históricos descargados. Los datos internos de explotación se mantienen fuera del repositorio público.
 
 ## Por qué necesitamos la curva cota-volumen
 
