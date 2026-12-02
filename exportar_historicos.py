@@ -12,7 +12,7 @@ import math
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
-STATIONS=('A026','A279','A093','A092','A283','A161')
+from update_saih import STATIONS
 UTC=timezone.utc
 
 def timestamp(value):
@@ -55,7 +55,7 @@ def read_normalized(path,series,now):
         reader=csv.DictReader(fh)
         headers=reader.fieldnames or []
         if len(set(headers))!=len(headers) or 'fecha' not in headers or not set(headers)-{'fecha'} or not set(headers).issubset({'fecha',*STATIONS}):
-            raise ValueError('Cabecera esperada: fecha y códigos A026,A279,A093,A092,A283,A161')
+            raise ValueError('Cabecera esperada: fecha y códigos oficiales configurados en update_saih.py')
         for row in reader:
             if None in row or any(v is None for v in row.values()):
                 raise ValueError('Fila CSV incompleta o con columnas adicionales')
