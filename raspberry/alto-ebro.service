@@ -1,0 +1,9 @@
+[Unit]
+Description=Alto Ebro: consulta SAIH desde Raspberry Pi
+After=network-online.target
+
+[Service]
+Type=oneshot
+WorkingDirectory=%h/alto-ebro-captador
+ExecStart=/bin/bash %h/alto-ebro-captador/raspberry/recoger.sh
+TimeoutStartSec=240
