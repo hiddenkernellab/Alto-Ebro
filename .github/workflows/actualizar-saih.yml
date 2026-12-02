@@ -7,6 +7,7 @@ on:
     branches: [main]
     paths:
       - 'update_saih.py'
+      - 'calibrar.py'
       - 'index.html'
       - 'sw.js'
       - '.github/workflows/actualizar-saih.yml'
@@ -30,7 +31,9 @@ jobs:
         with:
           python-version: '3.12'
       - name: Comprobar captador y deduplicación
-        run: python update_saih.py --self-test
+        run: |
+          python update_saih.py --self-test
+          python calibrar.py --self-test
       - name: Recoger lecturas SAIH Ebro
         env:
           SAIH_API_KEY: ${{ secrets.SAIH_API_KEY }}
