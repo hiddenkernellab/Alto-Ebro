@@ -5,12 +5,14 @@ Consulta informativa; no mide ni predice caudales en presas.
 import json
 import re
 import math
+import os
 import sys
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timedelta, timezone
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.request import Request, urlopen
+from urllib.parse import urlencode
 from zoneinfo import ZoneInfo
 
 ROOT = Path(__file__).resolve().parent
@@ -18,6 +20,8 @@ TARGET = ROOT / 'data' / 'saih.json'
 STATIONS = ('A026', 'A279', 'A093', 'A092', 'A283', 'A161')
 HOST = 'https://www.saihebro.com'
 LOCAL = ZoneInfo('Europe/Madrid')
+SIGNALS = {'A026':'A026L66QRIO1','A279':'A279Z65QRIO1','A093':'A093L65QRIO1','A092':'A092L65QRIO1','A283':'A283L65QRIO1','A161':'A161L65QRIO1'}
+API = HOST + '/datos/apiopendata'
 FLOW = re.compile(r'^([0-9][0-9.,]*)\s*m\s*[³3]\s*/\s*s$', re.I)
 DATE = re.compile(r'^\d{2}/\d{2}/\d{4}\s+\d{2}:\d{2}$')
 
@@ -56,6 +60,8 @@ def parse_station(html, station, now):
     for row in parser.rows:
         if len(row) != 4 or not row[0].lower().startswith('caudal '):
             continue
+        if station == 'A161' and ('total' in row[0].lower() or 'canal' in row[0].lower()):
+            continue
         flow = FLOW.fullmatch(row[1].strip())
         if not flow or not DATE.fullmatch(row[2].strip()):
             continue
@@ -93,6 +99,71 @@ def fetch_station(station, now):
     except Exception as exc:
         return None, f'{type(exc).__name__}: {str(exc)[:180]}'
 
+
+def api_date(raw):
+    value = str(raw).strip()
+    try:
+        dt = datetime.fromisoformat(value.replace('Z','+00:00'))
+    except ValueError:
+        dt = None
+        for pattern in ('%d/%m/%Y %H:%M','%d/%m/%Y %H:%M:%S'):
+            try:
+                dt = datetime.strptime(value,pattern)
+                break
+            except ValueError:
+                pass
+        if dt is None:
+            raise ValueError('Fecha API no reconocida')
+    if dt.tzinfo is None:
+        a,b = dt.replace(tzinfo=LOCAL,fold=0),dt.replace(tzinfo=LOCAL,fold=1)
+        if a.utcoffset()!=b.utcoffset():
+            raise ValueError('Fecha local ambigua')
+        dt=a
+    return dt.astimezone(timezone.utc)
+
+def parse_api(data, now):
+    if not isinstance(data,list):
+        raise ValueError('Formato API no reconocido')
+    out = {}
+    codes = {v:k for k,v in SIGNALS.items()}
+    for item in data:
+        if not isinstance(item,dict) or item.get('senal') not in codes:
+            continue
+        st=codes[item['senal']]
+        try:
+            unit=str(item.get('unidades','')).replace(' ','').replace('³','3').lower()
+            if unit!='m3/s':
+                continue
+            q=float(str(item['valor']).replace(',','.'))
+            stamp=api_date(item['fecha'])
+            if not math.isfinite(q) or not 0<=q<1_000_000 or stamp>now+timedelta(minutes=5):
+                continue
+            reading={'status':'observado','flow':q,'date':stamp.isoformat(),
+                     'stale':now-stamp>timedelta(hours=2),
+                     'observation_time_verified':True,'source_url':API}
+            if st not in out or reading['date']>out[st]['date']:
+                out[st]=reading
+        except (ValueError,TypeError,KeyError):
+            continue
+    return out
+
+def fetch_api(key,now):
+    # The key remains in runner memory. Never print URL or exception text,
+    # because the provider takes credentials in a query parameter.
+    # Certificate verification stays enabled.
+    try:
+        result={}
+        signals=list(SIGNALS.values())
+        for start in range(0,len(signals),5):
+            query=urlencode({'senal':','.join(signals[start:start+5]),'inicio':'','apikey':key})
+            request=Request(API+'?'+query,headers={'Accept':'application/json','User-Agent':'Alto-Ebro/0.5'})
+            with urlopen(request,timeout=20) as res:
+                result.update(parse_api(json.loads(res.read(2_000_000)),now))
+        return result,None
+    except Exception as exc:
+        return {},'Open Data: '+type(exc).__name__+' (sin detalles para proteger credenciales)'
+
+
 def clean_history(points, now, new):
     by_date = {}
     for p in points or []:
@@ -115,9 +186,15 @@ def main():
         old = json.loads(TARGET.read_text(encoding='utf-8'))
     except (OSError, ValueError):
         old = {}
+    key = os.environ.get('SAIH_API_KEY','').strip()
+    api, api_error = fetch_api(key,now) if key else ({},None)
+    results = {st:(reading,None) for st,reading in api.items()}
+    missing = [st for st in STATIONS if st not in results]
     with ThreadPoolExecutor(max_workers=3) as pool:
-        results = dict(zip(STATIONS, pool.map(lambda s: fetch_station(s,now), STATIONS)))
+        results.update(zip(missing,pool.map(lambda st: fetch_station(st,now),missing)))
     readings, history, errors = {}, {}, {}
+    if api_error:
+        errors['api'] = api_error
     for s,(reading,error) in results.items():
         history[s] = clean_history(old.get('history',{}).get(s,[]),now,reading)
         if error:
@@ -129,7 +206,7 @@ def main():
         readings[s] = reading
         print(s, reading['status'], reading['flow'], reading['date'], error or '')
     rec = {'version':3,'retrieved_at':now.isoformat(),
-           'source':'SAIH Ebro: fichas individuales de aforos públicos',
+           'source':'SAIH Ebro: Open Data y fichas individuales de aforos públicos',
            'readings':readings,'history':history,'errors':errors,
            'fresh_count':sum(not r['stale'] for r in readings.values()),
            'published_count':sum(r['status']=='observado' for r in readings.values()),
@@ -155,7 +232,10 @@ def self_test():
     reading = {'date':d.isoformat(),'flow':q,'observation_time_verified':True}
     h = clean_history([{'date':d.isoformat(),'flow':99,'source_type':'snapshot_table_no_station_timestamp'}],now,reading)
     assert len(h)==1 and h[0]['flow']==7.86 and clean_history(h,now,reading)==h
-    print('Pruebas de análisis de fichas e histórico: OK')
+    data=[{'senal':SIGNALS['A026'],'valor':7.86,'unidades':'m³/s','fecha':'02/12/2026 13:15'}]
+    assert parse_api(data,now)['A026']['flow']==7.86
+    assert parse_api([{**data[0],'unidades':'m'}],now)=={}
+    print('Pruebas de análisis de fichas, API e histórico: OK')
 
 if __name__ == '__main__':
     if '--self-test' in sys.argv:
