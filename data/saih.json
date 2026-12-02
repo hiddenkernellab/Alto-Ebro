@@ -1,68 +1,103 @@
 {
   "version": 3,
-  "retrieved_at": "2026-12-02T13:03:04.317669+00:00",
-  "source": "SAIH Ebro: fichas individuales de aforos públicos",
+  "retrieved_at": "2026-12-02T15:09:55.414510+00:00",
+  "source": "SAIH Ebro: Open Data y fichas individuales de aforos públicos",
   "readings": {
     "A026": {
-      "status": "sin_datos",
-      "stale": true,
-      "flow": null,
-      "date": "",
-      "observation_time_verified": false
+      "status": "observado",
+      "flow": 0.9,
+      "date": "2026-12-02T14:45:00+00:00",
+      "stale": false,
+      "observation_time_verified": true,
+      "source_url": "https://www.saihebro.com/tiempo-real/estacion-aforos-A026"
     },
     "A279": {
-      "status": "sin_datos",
-      "stale": true,
-      "flow": null,
-      "date": "",
-      "observation_time_verified": false
+      "status": "observado",
+      "flow": 1.71,
+      "date": "2026-12-02T14:45:00+00:00",
+      "stale": false,
+      "observation_time_verified": true,
+      "source_url": "https://www.saihebro.com/tiempo-real/estacion-aforos-A279"
     },
     "A093": {
-      "status": "sin_datos",
-      "stale": true,
-      "flow": null,
-      "date": "",
-      "observation_time_verified": false
+      "status": "observado",
+      "flow": 0.89,
+      "date": "2026-12-02T14:45:00+00:00",
+      "stale": false,
+      "observation_time_verified": true,
+      "source_url": "https://www.saihebro.com/tiempo-real/estacion-aforos-A093"
     },
     "A092": {
-      "status": "sin_datos",
-      "stale": true,
-      "flow": null,
-      "date": "",
-      "observation_time_verified": false
+      "status": "observado",
+      "flow": 3.54,
+      "date": "2026-12-02T14:45:00+00:00",
+      "stale": false,
+      "observation_time_verified": true,
+      "source_url": "https://www.saihebro.com/tiempo-real/estacion-aforos-A092"
     },
     "A283": {
-      "status": "sin_datos",
-      "stale": true,
-      "flow": null,
-      "date": "",
-      "observation_time_verified": false
+      "status": "observado",
+      "flow": 1.6,
+      "date": "2026-12-02T14:45:00+00:00",
+      "stale": false,
+      "observation_time_verified": true,
+      "source_url": "https://www.saihebro.com/tiempo-real/estacion-aforos-A283"
     },
     "A161": {
-      "status": "sin_datos",
-      "stale": true,
-      "flow": null,
-      "date": "",
-      "observation_time_verified": false
+      "status": "observado",
+      "flow": 5.1,
+      "date": "2026-12-02T14:45:00+00:00",
+      "stale": false,
+      "observation_time_verified": true,
+      "source_url": "https://www.saihebro.com/tiempo-real/estacion-aforos-A161"
     }
   },
   "history": {
-    "A026": [],
-    "A279": [],
-    "A093": [],
-    "A092": [],
-    "A283": [],
-    "A161": []
+    "A026": [
+      {
+        "date": "2026-12-02T14:45:00+00:00",
+        "flow": 0.9,
+        "source_type": "station_observation"
+      }
+    ],
+    "A279": [
+      {
+        "date": "2026-12-02T14:45:00+00:00",
+        "flow": 1.71,
+        "source_type": "station_observation"
+      }
+    ],
+    "A093": [
+      {
+        "date": "2026-12-02T14:45:00+00:00",
+        "flow": 0.89,
+        "source_type": "station_observation"
+      }
+    ],
+    "A092": [
+      {
+        "date": "2026-12-02T14:45:00+00:00",
+        "flow": 3.54,
+        "source_type": "station_observation"
+      }
+    ],
+    "A283": [
+      {
+        "date": "2026-12-02T14:45:00+00:00",
+        "flow": 1.6,
+        "source_type": "station_observation"
+      }
+    ],
+    "A161": [
+      {
+        "date": "2026-12-02T14:45:00+00:00",
+        "flow": 5.1,
+        "source_type": "station_observation"
+      }
+    ]
   },
-  "errors": {
-    "A026": "URLError: <urlopen error timed out>",
-    "A279": "URLError: <urlopen error timed out>",
-    "A093": "URLError: <urlopen error timed out>",
-    "A092": "URLError: <urlopen error timed out>",
-    "A283": "URLError: <urlopen error timed out>",
-    "A161": "URLError: <urlopen error timed out>"
-  },
-  "fresh_count": 0,
-  "published_count": 0,
+  "errors": {},
+  "fresh_count": 6,
+  "published_count": 6,
   "note": "Fechas originales publicadas, interpretadas como Europe/Madrid. Datos provisionales. No uso operativo."
 }
