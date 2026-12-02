@@ -73,3 +73,17 @@ else
   cp "$previous" data/saih.json
   echo "Sin cambios relevantes: se mantiene el último fichero publicado."
 fi
+
+# Datos complementarios, cada 30 min. Aislados de la captación principal:
+# si falla, no se altera data/saih.json ni se impide su publicación.
+if [[ ! -f data/hidro_extra.json ]] || [[ -n "$(find data/hidro_extra.json -mmin +29 -print)" ]]; then
+  if python3 hidro_extra.py --self-test && python3 hidro_extra.py; then
+    git add -- data/hidro_extra.json
+    if ! git diff --cached --quiet; then
+      git -c user.name='Alto Ebro Raspberry' -c user.email='alto-ebro@users.noreply.github.com' commit -m 'Actualizar pluviometría y cota pública SAIH'
+      git push origin HEAD:main
+    fi
+  else
+    echo "Captación complementaria fallida; aforos principales conservados." >&2
+  fi
+fi
