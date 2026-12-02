@@ -1,0 +1,11 @@
+[Unit]
+Description=Alto Ebro: actualizar cada cinco minutos
+
+[Timer]
+OnCalendar=*:0/5
+Persistent=true
+AccuracySec=30s
+Unit=alto-ebro.service
+
+[Install]
+WantedBy=timers.target
