@@ -33,6 +33,7 @@ RAIN={
 SPECS={s:{s+'_rain24':(name,signal,'rain24')} for s,(name,signal) in RAIN.items()}
 SPECS['E281']['E281_stage']=('Cota embalse Cereceda','E281L17NEMBA','stage')
 SPECS['E281']['E281_volume']=('Volumen embalse Cereceda','E281L65VEMBA','volume')
+SPECS['A331']={'A331_level':('Trueba en Espinosa','A331Z66NRIO1','level')}
 
 class Rows(HTMLParser):
     def __init__(self):
@@ -62,8 +63,8 @@ def parse(html,specs,now):
     parser=Rows()
     parser.feed(html)
     out={}
-    patterns={'rain24':r'(?:mm|l/m[²2])','stage':r'(?:m\s*s\.?\s*n\.?\s*m\.?|m)','volume':r'hm[³3]'}
-    units={'rain24':'mm','stage':'m s. n. m.','volume':'hm³'}
+    patterns={'rain24':r'(?:mm|l/m[²2])','stage':r'(?:m\s*s\.?\s*n\.?\s*m\.?|m)','volume':r'hm[³3]','level':r'm'}
+    units={'rain24':'mm','stage':'m s. n. m.','volume':'hm³','level':'m'}
     for key,(name,signal,kind) in specs.items():
         found=[]
         for row in parser.rows:
@@ -105,7 +106,7 @@ def corr(x,y):
     if sx<=0 or sy<=0:return None
     return sum((u-ax)*(v-ay) for u,v in zip(x,y))/math.sqrt(sx*sy)
 
-def lag_nela(data):
+def lag_pair(data, upstream, downstream):
     # Compare measured 1h changes rather than water levels or absolute flow.
     # This is a statistical gauge-to-gauge lag, not a travel-time forecast.
     def series(st):
@@ -117,7 +118,7 @@ def lag_nela(data):
                     if math.isfinite(q):a[t]=q
                 except (ValueError,TypeError,KeyError):pass
         return {t:q-a[t-timedelta(hours=1)] for t,q in a.items() if t-timedelta(hours=1) in a}
-    up,down=series('A283'),series('A092')
+    up,down=series(upstream),series(downstream)
     times=sorted(down)
     if len(times)<1000 or times[-1]-times[0]<timedelta(days=30):
         return {'status':'sin_historico_suficiente','n':len(times)}
@@ -150,7 +151,7 @@ def main():
         prior[p['date']]={'date':p['date'],'value':p['value']}
         hist[k]=sorted(prior.values(),key=lambda x:x['date'])[-35040:]
     data=json.loads((ROOT/'data'/'saih.json').read_text(encoding='utf-8'))
-    record={'version':1,'retrieved_at':now.isoformat(),'source':'SAIH Ebro','readings':readings,'history':hist,'errors':errors,'lags':{'nela':lag_nela(data)}}
+    record={'version':1,'retrieved_at':now.isoformat(),'source':'SAIH Ebro','readings':readings,'history':hist,'errors':errors,'lags':{key:lag_pair(data,a,b) for key,a,b in [('nela','A283','A092'),('santelices_villarcayo','A332','A283'),('trueba_nela','A254','A092'),('arroyo_riosequillo','A026','A333'),('rudron_riosequillo','A279','A333')]}}
     tmp=TARGET.with_suffix('.tmp')
     tmp.write_text(json.dumps(record,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
     tmp.replace(TARGET)
@@ -161,7 +162,7 @@ def self_test():
     now=api_date('2026-12-02T12:00:00Z')
     assert parse(html,SPECS['P117'],now)['P117_rain24']['value']==12.5
     assert parse(html,SPECS['P109'],now)=={}
-    assert lag_nela({})['status']=='sin_historico_suficiente'
+    assert lag_pair({},'A283','A092')['status']=='sin_historico_suficiente'
     print('Pruebas de captación adicional correctas; datos sintéticos de prueba.')
 
 if __name__=='__main__':
