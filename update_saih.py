@@ -17,10 +17,10 @@ from zoneinfo import ZoneInfo
 
 ROOT = Path(__file__).resolve().parent
 TARGET = ROOT / 'data' / 'saih.json'
-STATIONS = ('A026', 'A279', 'A093', 'A092', 'A283', 'A161')
+STATIONS = ('A026', 'A279', 'A093', 'A092', 'A283', 'A161', 'A333', 'A332', 'A254', 'A178', 'A203', 'A202', 'A166')
 HOST = 'https://www.saihebro.com'
 LOCAL = ZoneInfo('Europe/Madrid')
-SIGNALS = {'A026':'A026L66QRIO1','A279':'A279Z65QRIO1','A093':'A093L65QRIO1','A092':'A092L65QRIO1','A283':'A283L65QRIO1','A161':'A161L65QRIO1'}
+SIGNALS = {'A026':'A026L66QRIO1','A279':'A279Z65QRIO1','A093':'A093L65QRIO1','A092':'A092L65QRIO1','A283':'A283L65QRIO1','A161':'A161L65QRIO1','A333':'A333L66QRIO2','A332':'A332Z67QRIO1','A254':'A254L65QRIO1','A178':'A178L65QRIO1','A203':'A203L65QRIO1','A202':'A202L65QRIO1','A166':'A166L65QRIO1'}
 API = HOST + '/datos/apiopendata'
 FLOW = re.compile(r'^([0-9][0-9.,]*)\s*m\s*[³3]\s*/\s*s$', re.I)
 DATE = re.compile(r'^\d{2}/\d{2}/\d{4}\s+\d{2}:\d{2}$')
