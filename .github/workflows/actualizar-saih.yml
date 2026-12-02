@@ -32,6 +32,8 @@ jobs:
       - name: Comprobar captador y deduplicación
         run: python update_saih.py --self-test
       - name: Recoger lecturas SAIH Ebro
+        env:
+          SAIH_API_KEY: ${{ secrets.SAIH_API_KEY }}
         run: python update_saih.py
       - name: Guardar series observadas
         run: |
