@@ -14,8 +14,8 @@ from statistics import mean
 
 GAUGES = {
     'quintanilla': ('A026',),
-    'cereceda': ('A026', 'A279'),
-    'cillaperlata': ('A026', 'A279', 'A093', 'A092'),
+    'cereceda': ('A333',),
+    'cillaperlata': ('A333', 'A093', 'A092'),
 }
 LAGS = (0, 3, 6, 12, 24, 48)
 HORIZONS = (1, 24)
