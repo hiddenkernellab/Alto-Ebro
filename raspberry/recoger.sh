@@ -5,6 +5,13 @@ umask 077
 cd "$(dirname "$(readlink -f "$0")")/.."
 export GIT_TERMINAL_PROMPT=0
 export GIT_SSH_COMMAND="ssh -o BatchMode=yes -o ConnectTimeout=15 -o StrictHostKeyChecking=yes"
+if [[ -f "$HOME/.ssh/alto-ebro_ed25519" ]]; then
+  export GIT_SSH_COMMAND="$GIT_SSH_COMMAND -o IdentitiesOnly=yes -i \"$HOME/.ssh/alto-ebro_ed25519\""
+fi
+case "$(git remote get-url origin)" in
+  git@github.com:hiddenkernellab/Alto-Ebro.git|ssh://git@github.com/hiddenkernellab/Alto-Ebro.git) ;;
+  *) echo "Origin no coincide con el repositorio SSH Alto-Ebro." >&2; exit 1;;
+esac
 exec 9>.git/alto-ebro.lock
 flock -n 9 || exit 0
 if [[ "$(git branch --show-current)" != main ]]; then
