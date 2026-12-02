@@ -1,65 +1,7 @@
 {
   "version": 3,
-  "retrieved_at": "2026-12-01T16:20:28.628819+00:00",
-  "source": "SAIH Ebro, tabla pública Alto Ebro (margen izquierda/derecha)",
-  "source_pages": {
-    "H1": null,
-    "H15": null
-  },
-  "probes": {
-    "H1": [
-      {
-        "url": "https://saihebro.com/tiempo-real/mapa-aforos-H1-alto-ebro-mi",
-        "ok": false,
-        "error": "<urlopen error timed out>",
-        "elapsed_s": 9.06
-      },
-      {
-        "url": "https://www.saihebro.com/tiempo-real/mapa-aforos-H1-alto-ebro-mi",
-        "ok": false,
-        "error": "<urlopen error timed out>",
-        "elapsed_s": 9.07
-      },
-      {
-        "url": "https://web.saihebro.com/tiempo-real/mapa-aforos-H1-alto-ebro-mi",
-        "ok": false,
-        "error": "<urlopen error timed out>",
-        "elapsed_s": 9.07
-      },
-      {
-        "url": "https://internet.saihebro.com/tiempo-real/mapa-aforos-H1-alto-ebro-mi",
-        "ok": false,
-        "error": "<urlopen error timed out>",
-        "elapsed_s": 9.07
-      }
-    ],
-    "H15": [
-      {
-        "url": "https://saihebro.com/tiempo-real/mapa-aforos-H15-alto-ebro-md",
-        "ok": false,
-        "error": "<urlopen error timed out>",
-        "elapsed_s": 9.06
-      },
-      {
-        "url": "https://www.saihebro.com/tiempo-real/mapa-aforos-H15-alto-ebro-md",
-        "ok": false,
-        "error": "<urlopen error timed out>",
-        "elapsed_s": 9.07
-      },
-      {
-        "url": "https://web.saihebro.com/tiempo-real/mapa-aforos-H15-alto-ebro-md",
-        "ok": false,
-        "error": "<urlopen error timed out>",
-        "elapsed_s": 9.06
-      },
-      {
-        "url": "https://internet.saihebro.com/tiempo-real/mapa-aforos-H15-alto-ebro-md",
-        "ok": false,
-        "error": "<urlopen error timed out>",
-        "elapsed_s": 9.06
-      }
-    ]
-  },
+  "retrieved_at": "2026-12-02T13:03:04.317669+00:00",
+  "source": "SAIH Ebro: fichas individuales de aforos públicos",
   "readings": {
     "A026": {
       "status": "sin_datos",
@@ -113,11 +55,14 @@
     "A161": []
   },
   "errors": {
-    "H1": "https://saihebro.com/tiempo-real/mapa-aforos-H1-alto-ebro-mi: <urlopen error timed out> | https://www.saihebro.com/tiempo-real/mapa-aforos-H1-alto-ebro-mi: <urlopen error timed out> | https://web.saihebro.com/tiempo-real/mapa-aforos-H1-alto-ebro-mi: <urlopen error timed out> | https://internet.saihebro.com/tiempo-real/mapa-aforos-H1-alto-ebro-mi: <urlopen error timed out>",
-    "H15": "https://saihebro.com/tiempo-real/mapa-aforos-H15-alto-ebro-md: <urlopen error timed out> | https://www.saihebro.com/tiempo-real/mapa-aforos-H15-alto-ebro-md: <urlopen error timed out> | https://web.saihebro.com/tiempo-real/mapa-aforos-H15-alto-ebro-md: <urlopen error timed out> | https://internet.saihebro.com/tiempo-real/mapa-aforos-H15-alto-ebro-md: <urlopen error timed out>"
+    "A026": "URLError: <urlopen error timed out>",
+    "A279": "URLError: <urlopen error timed out>",
+    "A093": "URLError: <urlopen error timed out>",
+    "A092": "URLError: <urlopen error timed out>",
+    "A283": "URLError: <urlopen error timed out>",
+    "A161": "URLError: <urlopen error timed out>"
   },
   "fresh_count": 0,
   "published_count": 0,
-  "notes": [],
-  "note": "Valores de tablas públicas sin fecha de observación verificada. Las series son capturas fechadas al consultar, NO mediciones quinceminutales oficiales. NO uso operativo."
+  "note": "Fechas originales publicadas, interpretadas como Europe/Madrid. Datos provisionales. No uso operativo."
 }
