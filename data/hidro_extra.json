@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "retrieved_at": "2026-12-03T16:35:29.999168+00:00",
+  "retrieved_at": "2026-12-03T17:06:58.681407+00:00",
   "source": "SAIH Ebro",
   "readings": {
     "P117_rain24": {
@@ -3379,27 +3379,45 @@
       }
     ]
   },
-  "errors": {},
+  "errors": {
+    "P117_rain24": "URLError",
+    "P109_rain24": "URLError",
+    "P002_rain24": "URLError",
+    "P060_rain24": "URLError",
+    "P003_rain24": "URLError",
+    "P062_rain24": "URLError",
+    "A279_rain24": "URLError",
+    "E281_rain24": "URLError",
+    "E281_stage": "URLError",
+    "E281_volume": "URLError",
+    "P013_rain24": "URLError",
+    "P058_rain24": "URLError",
+    "P074_rain24": "URLError",
+    "A283_rain24": "URLError",
+    "P033_rain24": "URLError",
+    "P063_rain24": "URLError",
+    "A331_level": "URLError"
+  },
   "lags": {
     "nela": {
       "status": "sin_historico_suficiente",
-      "n": 99
+      "n": 101
     },
     "santelices_villarcayo": {
       "status": "sin_historico_suficiente",
-      "n": 99
+      "n": 101
     },
     "trueba_nela": {
       "status": "sin_historico_suficiente",
-      "n": 99
+      "n": 101
     },
     "arroyo_riosequillo": {
       "status": "sin_historico_suficiente",
-      "n": 89
+      "n": 90
     },
     "rudron_riosequillo": {
       "status": "sin_historico_suficiente",
-      "n": 89
+      "n": 90
     }
   }
 }
