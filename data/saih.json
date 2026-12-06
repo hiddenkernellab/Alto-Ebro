@@ -1,6 +1,6 @@
 {
   "version": 3,
-  "retrieved_at": "2026-12-06T03:25:07.820114+00:00",
+  "retrieved_at": "2026-12-06T03:30:07.585636+00:00",
   "source": "SAIH Ebro: Open Data y fichas individuales de aforos públicos",
   "readings": {
     "A026": {
@@ -55,7 +55,7 @@
       "status": "observado",
       "flow": 0.24,
       "date": "2026-12-06T01:30:00+00:00",
-      "stale": false,
+      "stale": true,
       "observation_time_verified": true,
       "source_url": "https://www.saihebro.com/tiempo-real/estacion-aforos-A333"
     },
@@ -63,7 +63,7 @@
       "status": "observado",
       "flow": 0.0,
       "date": "2026-12-06T01:30:00+00:00",
-      "stale": false,
+      "stale": true,
       "observation_time_verified": true,
       "source_url": "https://www.saihebro.com/tiempo-real/estacion-aforos-A332"
     },
@@ -21672,7 +21672,7 @@
     ]
   },
   "errors": {},
-  "fresh_count": 13,
+  "fresh_count": 11,
   "published_count": 13,
   "note": "Fechas originales publicadas, interpretadas como Europe/Madrid. Datos provisionales. No uso operativo."
 }
