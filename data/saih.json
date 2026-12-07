@@ -1,31 +1,28 @@
 {
   "version": 3,
-  "retrieved_at": "2026-12-07T23:05:07.495697+00:00",
+  "retrieved_at": "2026-12-07T23:10:07.897378+00:00",
   "source": "SAIH Ebro: Open Data y fichas individuales de aforos públicos",
   "readings": {
     "A026": {
-      "status": "observado",
+      "status": "ultima_observacion",
+      "stale": true,
       "flow": 5.11,
       "date": "2026-12-07T22:45:00+00:00",
-      "stale": false,
-      "observation_time_verified": true,
-      "source_url": "https://www.saihebro.com/tiempo-real/estacion-aforos-A026"
+      "observation_time_verified": true
     },
     "A279": {
-      "status": "observado",
+      "status": "ultima_observacion",
+      "stale": true,
       "flow": 1.43,
       "date": "2026-12-07T22:45:00+00:00",
-      "stale": false,
-      "observation_time_verified": true,
-      "source_url": "https://www.saihebro.com/tiempo-real/estacion-aforos-A279"
+      "observation_time_verified": true
     },
     "A093": {
-      "status": "observado",
+      "status": "ultima_observacion",
+      "stale": true,
       "flow": 0.89,
       "date": "2026-12-07T22:45:00+00:00",
-      "stale": false,
-      "observation_time_verified": true,
-      "source_url": "https://www.saihebro.com/tiempo-real/estacion-aforos-A093"
+      "observation_time_verified": true
     },
     "A092": {
       "status": "observado",
@@ -31891,8 +31888,12 @@
       }
     ]
   },
-  "errors": {},
-  "fresh_count": 13,
-  "published_count": 13,
+  "errors": {
+    "A026": "TimeoutError: The read operation timed out",
+    "A279": "TimeoutError: The read operation timed out",
+    "A093": "TimeoutError: The read operation timed out"
+  },
+  "fresh_count": 10,
+  "published_count": 10,
   "note": "Fechas originales publicadas, interpretadas como Europe/Madrid. Datos provisionales. No uso operativo."
 }
