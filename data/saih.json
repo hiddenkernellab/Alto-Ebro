@@ -1,6 +1,6 @@
 {
   "version": 3,
-  "retrieved_at": "2026-12-07T23:10:07.897378+00:00",
+  "retrieved_at": "2026-12-07T23:15:07.543389+00:00",
   "source": "SAIH Ebro: Open Data y fichas individuales de aforos públicos",
   "readings": {
     "A026": {
@@ -25,84 +25,74 @@
       "observation_time_verified": true
     },
     "A092": {
-      "status": "observado",
+      "status": "ultima_observacion",
+      "stale": true,
       "flow": 2.54,
       "date": "2026-12-07T22:45:00+00:00",
-      "stale": false,
-      "observation_time_verified": true,
-      "source_url": "https://www.saihebro.com/tiempo-real/estacion-aforos-A092"
+      "observation_time_verified": true
     },
     "A283": {
-      "status": "observado",
+      "status": "ultima_observacion",
+      "stale": true,
       "flow": 1.1,
       "date": "2026-12-07T22:45:00+00:00",
-      "stale": false,
-      "observation_time_verified": true,
-      "source_url": "https://www.saihebro.com/tiempo-real/estacion-aforos-A283"
+      "observation_time_verified": true
     },
     "A161": {
-      "status": "observado",
+      "status": "ultima_observacion",
+      "stale": true,
       "flow": 4.5,
       "date": "2026-12-07T22:45:00+00:00",
-      "stale": false,
-      "observation_time_verified": true,
-      "source_url": "https://www.saihebro.com/tiempo-real/estacion-aforos-A161"
+      "observation_time_verified": true
     },
     "A333": {
-      "status": "observado",
+      "status": "ultima_observacion",
+      "stale": true,
       "flow": 7.05,
       "date": "2026-12-07T22:30:00+00:00",
-      "stale": false,
-      "observation_time_verified": true,
-      "source_url": "https://www.saihebro.com/tiempo-real/estacion-aforos-A333"
+      "observation_time_verified": true
     },
     "A332": {
-      "status": "observado",
+      "status": "ultima_observacion",
+      "stale": true,
       "flow": 0.0,
       "date": "2026-12-07T22:30:00+00:00",
-      "stale": false,
-      "observation_time_verified": true,
-      "source_url": "https://www.saihebro.com/tiempo-real/estacion-aforos-A332"
+      "observation_time_verified": true
     },
     "A254": {
-      "status": "observado",
+      "status": "ultima_observacion",
+      "stale": true,
       "flow": 0.64,
       "date": "2026-12-07T22:45:00+00:00",
-      "stale": false,
-      "observation_time_verified": true,
-      "source_url": "https://www.saihebro.com/tiempo-real/estacion-aforos-A254"
+      "observation_time_verified": true
     },
     "A178": {
-      "status": "observado",
+      "status": "ultima_observacion",
+      "stale": true,
       "flow": 0.69,
       "date": "2026-12-07T22:45:00+00:00",
-      "stale": false,
-      "observation_time_verified": true,
-      "source_url": "https://www.saihebro.com/tiempo-real/estacion-aforos-A178"
+      "observation_time_verified": true
     },
     "A203": {
-      "status": "observado",
+      "status": "ultima_observacion",
+      "stale": true,
       "flow": 0.157,
       "date": "2026-12-07T22:45:00+00:00",
-      "stale": false,
-      "observation_time_verified": true,
-      "source_url": "https://www.saihebro.com/tiempo-real/estacion-aforos-A203"
+      "observation_time_verified": true
     },
     "A202": {
-      "status": "observado",
+      "status": "ultima_observacion",
+      "stale": true,
       "flow": 0.122,
       "date": "2026-12-07T22:45:00+00:00",
-      "stale": false,
-      "observation_time_verified": true,
-      "source_url": "https://www.saihebro.com/tiempo-real/estacion-aforos-A202"
+      "observation_time_verified": true
     },
     "A166": {
-      "status": "observado",
+      "status": "ultima_observacion",
+      "stale": true,
       "flow": 0.32,
       "date": "2026-12-07T22:45:00+00:00",
-      "stale": false,
-      "observation_time_verified": true,
-      "source_url": "https://www.saihebro.com/tiempo-real/estacion-aforos-A166"
+      "observation_time_verified": true
     }
   },
   "history": {
@@ -31891,9 +31881,19 @@
   "errors": {
     "A026": "TimeoutError: The read operation timed out",
     "A279": "TimeoutError: The read operation timed out",
-    "A093": "TimeoutError: The read operation timed out"
+    "A093": "TimeoutError: The read operation timed out",
+    "A092": "TimeoutError: The read operation timed out",
+    "A283": "TimeoutError: The read operation timed out",
+    "A161": "TimeoutError: The read operation timed out",
+    "A333": "TimeoutError: The read operation timed out",
+    "A332": "TimeoutError: The read operation timed out",
+    "A254": "TimeoutError: The read operation timed out",
+    "A178": "TimeoutError: The read operation timed out",
+    "A203": "TimeoutError: The read operation timed out",
+    "A202": "TimeoutError: The read operation timed out",
+    "A166": "TimeoutError: The read operation timed out"
   },
-  "fresh_count": 10,
-  "published_count": 10,
+  "fresh_count": 0,
+  "published_count": 0,
   "note": "Fechas originales publicadas, interpretadas como Europe/Madrid. Datos provisionales. No uso operativo."
 }
