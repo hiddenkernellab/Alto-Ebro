@@ -1,6 +1,6 @@
 {
   "version": 3,
-  "retrieved_at": "2026-12-12T00:25:07.815942+00:00",
+  "retrieved_at": "2026-12-12T00:35:07.769029+00:00",
   "source": "SAIH Ebro: Open Data y fichas individuales de aforos públicos",
   "readings": {
     "A026": {
@@ -54,15 +54,15 @@
     "A333": {
       "status": "observado",
       "flow": 7.05,
-      "date": "2026-12-11T23:45:00+00:00",
+      "date": "2026-12-12T00:00:00+00:00",
       "stale": false,
       "observation_time_verified": true,
       "source_url": "https://www.saihebro.com/tiempo-real/estacion-aforos-A333"
     },
     "A332": {
       "status": "observado",
-      "flow": 1.37,
-      "date": "2026-12-11T23:45:00+00:00",
+      "flow": 1.85,
+      "date": "2026-12-12T00:00:00+00:00",
       "stale": false,
       "observation_time_verified": true,
       "source_url": "https://www.saihebro.com/tiempo-real/estacion-aforos-A332"
@@ -31021,6 +31021,11 @@
         "date": "2026-12-11T23:45:00+00:00",
         "flow": 7.05,
         "source_type": "station_observation"
+      },
+      {
+        "date": "2026-12-12T00:00:00+00:00",
+        "flow": 7.05,
+        "source_type": "station_observation"
       }
     ],
     "A332": [
@@ -34867,6 +34872,11 @@
       {
         "date": "2026-12-11T23:45:00+00:00",
         "flow": 1.37,
+        "source_type": "station_observation"
+      },
+      {
+        "date": "2026-12-12T00:00:00+00:00",
+        "flow": 1.85,
         "source_type": "station_observation"
       }
     ],
