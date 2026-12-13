@@ -1,12 +1,12 @@
 {
   "version": 3,
-  "retrieved_at": "2026-12-13T01:35:07.917992+00:00",
+  "retrieved_at": "2026-12-13T01:45:07.757282+00:00",
   "source": "SAIH Ebro: Open Data y fichas individuales de aforos públicos",
   "readings": {
     "A026": {
       "status": "observado",
       "flow": 5.11,
-      "date": "2026-12-13T01:15:00+00:00",
+      "date": "2026-12-13T01:30:00+00:00",
       "stale": false,
       "observation_time_verified": true,
       "source_url": "https://www.saihebro.com/tiempo-real/estacion-aforos-A026"
@@ -14,7 +14,7 @@
     "A279": {
       "status": "observado",
       "flow": 1.29,
-      "date": "2026-12-13T01:15:00+00:00",
+      "date": "2026-12-13T01:30:00+00:00",
       "stale": false,
       "observation_time_verified": true,
       "source_url": "https://www.saihebro.com/tiempo-real/estacion-aforos-A279"
@@ -22,15 +22,15 @@
     "A093": {
       "status": "observado",
       "flow": 0.89,
-      "date": "2026-12-13T01:15:00+00:00",
+      "date": "2026-12-13T01:30:00+00:00",
       "stale": false,
       "observation_time_verified": true,
       "source_url": "https://www.saihebro.com/tiempo-real/estacion-aforos-A093"
     },
     "A092": {
       "status": "observado",
-      "flow": 16.32,
-      "date": "2026-12-13T01:15:00+00:00",
+      "flow": 15.57,
+      "date": "2026-12-13T01:30:00+00:00",
       "stale": false,
       "observation_time_verified": true,
       "source_url": "https://www.saihebro.com/tiempo-real/estacion-aforos-A092"
@@ -38,7 +38,7 @@
     "A283": {
       "status": "observado",
       "flow": 5.7,
-      "date": "2026-12-13T01:15:00+00:00",
+      "date": "2026-12-13T01:30:00+00:00",
       "stale": false,
       "observation_time_verified": true,
       "source_url": "https://www.saihebro.com/tiempo-real/estacion-aforos-A283"
@@ -46,7 +46,7 @@
     "A161": {
       "status": "observado",
       "flow": 4.5,
-      "date": "2026-12-13T01:15:00+00:00",
+      "date": "2026-12-13T01:30:00+00:00",
       "stale": false,
       "observation_time_verified": true,
       "source_url": "https://www.saihebro.com/tiempo-real/estacion-aforos-A161"
@@ -54,7 +54,7 @@
     "A333": {
       "status": "observado",
       "flow": 7.05,
-      "date": "2026-12-13T01:00:00+00:00",
+      "date": "2026-12-13T01:15:00+00:00",
       "stale": false,
       "observation_time_verified": true,
       "source_url": "https://www.saihebro.com/tiempo-real/estacion-aforos-A333"
@@ -62,7 +62,7 @@
     "A332": {
       "status": "observado",
       "flow": 0.96,
-      "date": "2026-12-13T01:00:00+00:00",
+      "date": "2026-12-13T01:15:00+00:00",
       "stale": false,
       "observation_time_verified": true,
       "source_url": "https://www.saihebro.com/tiempo-real/estacion-aforos-A332"
@@ -70,7 +70,7 @@
     "A254": {
       "status": "observado",
       "flow": 2.6,
-      "date": "2026-12-13T01:15:00+00:00",
+      "date": "2026-12-13T01:30:00+00:00",
       "stale": false,
       "observation_time_verified": true,
       "source_url": "https://www.saihebro.com/tiempo-real/estacion-aforos-A254"
@@ -78,7 +78,7 @@
     "A178": {
       "status": "observado",
       "flow": 0.61,
-      "date": "2026-12-13T01:15:00+00:00",
+      "date": "2026-12-13T01:30:00+00:00",
       "stale": false,
       "observation_time_verified": true,
       "source_url": "https://www.saihebro.com/tiempo-real/estacion-aforos-A178"
@@ -86,7 +86,7 @@
     "A203": {
       "status": "observado",
       "flow": 0.157,
-      "date": "2026-12-13T01:15:00+00:00",
+      "date": "2026-12-13T01:30:00+00:00",
       "stale": false,
       "observation_time_verified": true,
       "source_url": "https://www.saihebro.com/tiempo-real/estacion-aforos-A203"
@@ -94,15 +94,15 @@
     "A202": {
       "status": "observado",
       "flow": 0.095,
-      "date": "2026-12-13T01:15:00+00:00",
+      "date": "2026-12-13T01:30:00+00:00",
       "stale": false,
       "observation_time_verified": true,
       "source_url": "https://www.saihebro.com/tiempo-real/estacion-aforos-A202"
     },
     "A166": {
       "status": "observado",
-      "flow": 6.03,
-      "date": "2026-12-13T01:15:00+00:00",
+      "flow": 6.39,
+      "date": "2026-12-13T01:30:00+00:00",
       "stale": false,
       "observation_time_verified": true,
       "source_url": "https://www.saihebro.com/tiempo-real/estacion-aforos-A166"
@@ -5119,6 +5119,11 @@
         "date": "2026-12-13T01:15:00+00:00",
         "flow": 5.11,
         "source_type": "station_observation"
+      },
+      {
+        "date": "2026-12-13T01:30:00+00:00",
+        "flow": 5.11,
+        "source_type": "station_observation"
       }
     ],
     "A279": [
@@ -10129,6 +10134,11 @@
       },
       {
         "date": "2026-12-13T01:15:00+00:00",
+        "flow": 1.29,
+        "source_type": "station_observation"
+      },
+      {
+        "date": "2026-12-13T01:30:00+00:00",
         "flow": 1.29,
         "source_type": "station_observation"
       }
@@ -15143,6 +15153,11 @@
         "date": "2026-12-13T01:15:00+00:00",
         "flow": 0.89,
         "source_type": "station_observation"
+      },
+      {
+        "date": "2026-12-13T01:30:00+00:00",
+        "flow": 0.89,
+        "source_type": "station_observation"
       }
     ],
     "A092": [
@@ -20154,6 +20169,11 @@
       {
         "date": "2026-12-13T01:15:00+00:00",
         "flow": 16.32,
+        "source_type": "station_observation"
+      },
+      {
+        "date": "2026-12-13T01:30:00+00:00",
+        "flow": 15.57,
         "source_type": "station_observation"
       }
     ],
@@ -25167,6 +25187,11 @@
         "date": "2026-12-13T01:15:00+00:00",
         "flow": 5.7,
         "source_type": "station_observation"
+      },
+      {
+        "date": "2026-12-13T01:30:00+00:00",
+        "flow": 5.7,
+        "source_type": "station_observation"
       }
     ],
     "A161": [
@@ -30174,6 +30199,11 @@
         "date": "2026-12-13T01:15:00+00:00",
         "flow": 4.5,
         "source_type": "station_observation"
+      },
+      {
+        "date": "2026-12-13T01:30:00+00:00",
+        "flow": 4.5,
+        "source_type": "station_observation"
       }
     ],
     "A333": [
@@ -34526,6 +34556,11 @@
         "date": "2026-12-13T01:00:00+00:00",
         "flow": 7.05,
         "source_type": "station_observation"
+      },
+      {
+        "date": "2026-12-13T01:15:00+00:00",
+        "flow": 7.05,
+        "source_type": "station_observation"
       }
     ],
     "A332": [
@@ -38876,6 +38911,11 @@
       },
       {
         "date": "2026-12-13T01:00:00+00:00",
+        "flow": 0.96,
+        "source_type": "station_observation"
+      },
+      {
+        "date": "2026-12-13T01:15:00+00:00",
         "flow": 0.96,
         "source_type": "station_observation"
       }
@@ -43833,6 +43873,11 @@
       },
       {
         "date": "2026-12-13T01:15:00+00:00",
+        "flow": 2.6,
+        "source_type": "station_observation"
+      },
+      {
+        "date": "2026-12-13T01:30:00+00:00",
         "flow": 2.6,
         "source_type": "station_observation"
       }
@@ -48797,6 +48842,11 @@
         "date": "2026-12-13T01:15:00+00:00",
         "flow": 0.61,
         "source_type": "station_observation"
+      },
+      {
+        "date": "2026-12-13T01:30:00+00:00",
+        "flow": 0.61,
+        "source_type": "station_observation"
       }
     ],
     "A203": [
@@ -53757,6 +53807,11 @@
       },
       {
         "date": "2026-12-13T01:15:00+00:00",
+        "flow": 0.157,
+        "source_type": "station_observation"
+      },
+      {
+        "date": "2026-12-13T01:30:00+00:00",
         "flow": 0.157,
         "source_type": "station_observation"
       }
@@ -58721,6 +58776,11 @@
         "date": "2026-12-13T01:15:00+00:00",
         "flow": 0.095,
         "source_type": "station_observation"
+      },
+      {
+        "date": "2026-12-13T01:30:00+00:00",
+        "flow": 0.095,
+        "source_type": "station_observation"
       }
     ],
     "A166": [
@@ -63677,6 +63737,11 @@
       {
         "date": "2026-12-13T01:15:00+00:00",
         "flow": 6.03,
+        "source_type": "station_observation"
+      },
+      {
+        "date": "2026-12-13T01:30:00+00:00",
+        "flow": 6.39,
         "source_type": "station_observation"
       }
     ]
