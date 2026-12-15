@@ -1,111 +1,98 @@
 {
   "version": 3,
-  "retrieved_at": "2026-12-15T11:15:07.921289+00:00",
+  "retrieved_at": "2026-12-15T11:25:07.921473+00:00",
   "source": "SAIH Ebro: Open Data y fichas individuales de aforos públicos",
   "readings": {
     "A026": {
-      "status": "observado",
+      "status": "ultima_observacion",
+      "stale": true,
       "flow": 3.74,
       "date": "2026-12-15T11:00:00+00:00",
-      "stale": false,
-      "observation_time_verified": true,
-      "source_url": "https://www.saihebro.com/tiempo-real/estacion-aforos-A026"
+      "observation_time_verified": true
     },
     "A279": {
-      "status": "observado",
+      "status": "ultima_observacion",
+      "stale": true,
       "flow": 1.29,
       "date": "2026-12-15T11:00:00+00:00",
-      "stale": false,
-      "observation_time_verified": true,
-      "source_url": "https://www.saihebro.com/tiempo-real/estacion-aforos-A279"
+      "observation_time_verified": true
     },
     "A093": {
-      "status": "observado",
+      "status": "ultima_observacion",
+      "stale": true,
       "flow": 0.89,
       "date": "2026-12-15T11:00:00+00:00",
-      "stale": false,
-      "observation_time_verified": true,
-      "source_url": "https://www.saihebro.com/tiempo-real/estacion-aforos-A093"
+      "observation_time_verified": true
     },
     "A092": {
-      "status": "observado",
+      "status": "ultima_observacion",
+      "stale": true,
       "flow": 3.04,
       "date": "2026-12-15T11:00:00+00:00",
-      "stale": false,
-      "observation_time_verified": true,
-      "source_url": "https://www.saihebro.com/tiempo-real/estacion-aforos-A092"
+      "observation_time_verified": true
     },
     "A283": {
-      "status": "observado",
+      "status": "ultima_observacion",
+      "stale": true,
       "flow": 2.0,
       "date": "2026-12-15T11:00:00+00:00",
-      "stale": false,
-      "observation_time_verified": true,
-      "source_url": "https://www.saihebro.com/tiempo-real/estacion-aforos-A283"
+      "observation_time_verified": true
     },
     "A161": {
-      "status": "observado",
+      "status": "ultima_observacion",
+      "stale": true,
       "flow": 5.2,
       "date": "2026-12-15T11:00:00+00:00",
-      "stale": false,
-      "observation_time_verified": true,
-      "source_url": "https://www.saihebro.com/tiempo-real/estacion-aforos-A161"
+      "observation_time_verified": true
     },
     "A333": {
-      "status": "observado",
+      "status": "ultima_observacion",
+      "stale": true,
       "flow": 7.05,
       "date": "2026-12-15T10:45:00+00:00",
-      "stale": false,
-      "observation_time_verified": true,
-      "source_url": "https://www.saihebro.com/tiempo-real/estacion-aforos-A333"
+      "observation_time_verified": true
     },
     "A332": {
-      "status": "observado",
+      "status": "ultima_observacion",
+      "stale": true,
       "flow": 0.08,
       "date": "2026-12-15T10:45:00+00:00",
-      "stale": false,
-      "observation_time_verified": true,
-      "source_url": "https://www.saihebro.com/tiempo-real/estacion-aforos-A332"
+      "observation_time_verified": true
     },
     "A254": {
-      "status": "observado",
+      "status": "ultima_observacion",
+      "stale": true,
       "flow": 0.81,
       "date": "2026-12-15T11:00:00+00:00",
-      "stale": false,
-      "observation_time_verified": true,
-      "source_url": "https://www.saihebro.com/tiempo-real/estacion-aforos-A254"
+      "observation_time_verified": true
     },
     "A178": {
-      "status": "observado",
+      "status": "ultima_observacion",
+      "stale": true,
       "flow": 0.61,
       "date": "2026-12-15T11:00:00+00:00",
-      "stale": false,
-      "observation_time_verified": true,
-      "source_url": "https://www.saihebro.com/tiempo-real/estacion-aforos-A178"
+      "observation_time_verified": true
     },
     "A203": {
-      "status": "observado",
+      "status": "ultima_observacion",
+      "stale": true,
       "flow": 0.157,
       "date": "2026-12-15T11:00:00+00:00",
-      "stale": false,
-      "observation_time_verified": true,
-      "source_url": "https://www.saihebro.com/tiempo-real/estacion-aforos-A203"
+      "observation_time_verified": true
     },
     "A202": {
-      "status": "observado",
+      "status": "ultima_observacion",
+      "stale": true,
       "flow": 0.095,
       "date": "2026-12-15T11:00:00+00:00",
-      "stale": false,
-      "observation_time_verified": true,
-      "source_url": "https://www.saihebro.com/tiempo-real/estacion-aforos-A202"
+      "observation_time_verified": true
     },
     "A166": {
-      "status": "observado",
+      "status": "ultima_observacion",
+      "stale": true,
       "flow": 1.26,
       "date": "2026-12-15T11:00:00+00:00",
-      "stale": false,
-      "observation_time_verified": true,
-      "source_url": "https://www.saihebro.com/tiempo-real/estacion-aforos-A166"
+      "observation_time_verified": true
     }
   },
   "history": {
@@ -78611,8 +78598,22 @@
       }
     ]
   },
-  "errors": {},
-  "fresh_count": 13,
-  "published_count": 13,
+  "errors": {
+    "A026": "HTTPError: HTTP Error 502: Bad Gateway",
+    "A279": "HTTPError: HTTP Error 502: Bad Gateway",
+    "A093": "HTTPError: HTTP Error 502: Bad Gateway",
+    "A092": "HTTPError: HTTP Error 502: Bad Gateway",
+    "A283": "HTTPError: HTTP Error 502: Bad Gateway",
+    "A161": "HTTPError: HTTP Error 502: Bad Gateway",
+    "A333": "HTTPError: HTTP Error 502: Bad Gateway",
+    "A332": "HTTPError: HTTP Error 502: Bad Gateway",
+    "A254": "HTTPError: HTTP Error 502: Bad Gateway",
+    "A178": "HTTPError: HTTP Error 502: Bad Gateway",
+    "A203": "HTTPError: HTTP Error 502: Bad Gateway",
+    "A202": "HTTPError: HTTP Error 502: Bad Gateway",
+    "A166": "HTTPError: HTTP Error 502: Bad Gateway"
+  },
+  "fresh_count": 0,
+  "published_count": 0,
   "note": "Fechas originales publicadas, interpretadas como Europe/Madrid. Datos provisionales. No uso operativo."
 }
