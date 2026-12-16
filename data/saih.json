@@ -1,6 +1,6 @@
 {
   "version": 3,
-  "retrieved_at": "2026-12-16T19:45:07.948079+00:00",
+  "retrieved_at": "2026-12-16T19:50:06.929795+00:00",
   "source": "SAIH Ebro: Open Data y fichas individuales de aforos públicos",
   "readings": {
     "A026": {
@@ -12,11 +12,12 @@
       "source_url": "https://www.saihebro.com/tiempo-real/estacion-aforos-A026"
     },
     "A279": {
-      "status": "ultima_observacion",
-      "stale": true,
+      "status": "observado",
       "flow": 1.29,
-      "date": "2026-12-16T19:15:00+00:00",
-      "observation_time_verified": true
+      "date": "2026-12-16T19:30:00+00:00",
+      "stale": false,
+      "observation_time_verified": true,
+      "source_url": "https://www.saihebro.com/tiempo-real/estacion-aforos-A279"
     },
     "A093": {
       "status": "observado",
@@ -27,18 +28,20 @@
       "source_url": "https://www.saihebro.com/tiempo-real/estacion-aforos-A093"
     },
     "A092": {
-      "status": "ultima_observacion",
-      "stale": true,
+      "status": "observado",
       "flow": 2.54,
-      "date": "2026-12-16T19:15:00+00:00",
-      "observation_time_verified": true
+      "date": "2026-12-16T19:30:00+00:00",
+      "stale": false,
+      "observation_time_verified": true,
+      "source_url": "https://www.saihebro.com/tiempo-real/estacion-aforos-A092"
     },
     "A283": {
-      "status": "ultima_observacion",
-      "stale": true,
+      "status": "observado",
       "flow": 1.6,
-      "date": "2026-12-16T19:15:00+00:00",
-      "observation_time_verified": true
+      "date": "2026-12-16T19:30:00+00:00",
+      "stale": false,
+      "observation_time_verified": true,
+      "source_url": "https://www.saihebro.com/tiempo-real/estacion-aforos-A283"
     },
     "A161": {
       "status": "observado",
@@ -13723,6 +13726,11 @@
         "date": "2026-12-16T19:15:00+00:00",
         "flow": 1.29,
         "source_type": "station_observation"
+      },
+      {
+        "date": "2026-12-16T19:30:00+00:00",
+        "flow": 1.29,
+        "source_type": "station_observation"
       }
     ],
     "A093": [
@@ -27342,6 +27350,11 @@
         "date": "2026-12-16T19:15:00+00:00",
         "flow": 2.54,
         "source_type": "station_observation"
+      },
+      {
+        "date": "2026-12-16T19:30:00+00:00",
+        "flow": 2.54,
+        "source_type": "station_observation"
       }
     ],
     "A283": [
@@ -34147,6 +34160,11 @@
       },
       {
         "date": "2026-12-16T19:15:00+00:00",
+        "flow": 1.6,
+        "source_type": "station_observation"
+      },
+      {
+        "date": "2026-12-16T19:30:00+00:00",
         "flow": 1.6,
         "source_type": "station_observation"
       }
@@ -87043,12 +87061,8 @@
       }
     ]
   },
-  "errors": {
-    "A279": "URLError: <urlopen error timed out>",
-    "A092": "URLError: <urlopen error timed out>",
-    "A283": "URLError: <urlopen error timed out>"
-  },
-  "fresh_count": 10,
-  "published_count": 10,
+  "errors": {},
+  "fresh_count": 13,
+  "published_count": 13,
   "note": "Fechas originales publicadas, interpretadas como Europe/Madrid. Datos provisionales. No uso operativo."
 }
